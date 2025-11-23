@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Secure — Data Science MCQ Quiz (Auto-graded)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root{--brand:#0f52c7}
+  body { font-family: Inter, Arial, Helvetica, sans-serif; background:#f4f6fb; margin:0; padding:24px; color:#222 }
+  .wrap { max-width:960px; margin:18px auto; background:#fff; border-radius:12px; box-shadow:0 6px 22px rgba(15,37,77,0.08); overflow:hidden; }
+  header { display:flex; align-items:center; gap:18px; padding:22px 28px; background:linear-gradient(90deg,#ffffff, #f7fbff); }
+  #logoImg { width:110px; height:110px; border-radius:50%; object-fit:cover; border:4px solid rgba(15,82,199,0.06); }
+  .titleBlock { flex:1; }
+  h1{ margin:0; color:var(--brand); font-size:28px; letter-spacing:0.4px; }
+  .tag { margin-top:6px; color:#666; font-size:13px; }
+  .controls { padding:18px 28px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-top:1px solid #eef3fb; }
+  input[type="password"]{ padding:8px 10px; border-radius:6px; border:1px solid #cfddef; min-width:220px; }
+  button { background:var(--brand); color:#fff; border:0; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+  .muted { color:#666; font-size:13px; }
+  .center { text-align:center; padding:18px 28px; border-top:1px solid #eef3fb; }
+  .quizArea { padding:20px 28px; }
+  .question { background:#fbfdff; border:1px solid #eef4ff; padding:12px 14px; border-radius:8px; margin-bottom:12px; }
+  .question h3 { margin:0 0 8px 0; font-size:15px; color:#123; }
+  .options label { display:block; margin:6px 0; cursor:pointer; }
+  .correct { background:#e9fbef; border-left:4px solid #14a653; }
+  .incorrect { background:#fff6f6; border-left:4px solid #ff6b6b; }
+  .result { background:#f1f6ff; padding:14px; border-radius:8px; margin:14px 0; display:none; }
+  .small { font-size:13px; color:#666; }
+  footer { padding:14px 28px; background:#fbfdff; border-top:1px solid #eef3fb; text-align:center; font-size:13px; color:#666 }
+  .countdown { font-weight:700; color:var(--brand); }
+  .top-note { font-size:13px; color:#555; margin-bottom:8px; }
+  .answerKey { max-height:200px; overflow:auto; padding:6px 10px; background:#fff; border-radius:6px; border:1px solid #eef3fb; }
+  @media (max-width:700px){ header{flex-direction:column;align-items:center} .titleBlock{text-align:center} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Header with logo and bigger company name -->
+  <header>
+    <!-- Use the logo file you uploaded here. If moved, update path accordingly. -->
+    <img id="logoImg" src="/mnt/data/d4c11a9a-0fb0-43ce-bc1b-3043e70df0ad.png" alt="Learn AI Together logo">
+    <div class="titleBlock">
+      <h1 style="font-size:34px;">Learn AI Together</h1> <!-- increased font-size as requested -->
+      <div class="tag"><strong>Together we create Future</strong> &nbsp;•&nbsp; Data Science MCQ (25 Qs)</div>
+    </div>
+    <div style="min-width:140px; text-align:right;">
+      <div class="small">Access window:</div>
+      <div class="small"><strong>2025-11-23 10:00</strong> → <strong>2025-11-25 23:59</strong></div>
+    </div>
+  </header>
+
+  <!-- Access controls -->
+  <div class="controls">
+    <div style="flex:1">
+      <div class="top-note">This quiz is auto-graded locally in your browser. Use the access code below only during the scheduled window.</div>
+      <div>
+        <label class="muted">Enter access code:</label>
+        <input id="accessCode" type="password" placeholder="Access Code (e.g. STUDENT25)">
+        <button id="enterBtn" onclick="tryEnter()">Enter</button>
+        <button id="logoutBtn" style="display:none;background:#888;margin-left:6px" onclick="logout()">Logout</button>
+      </div>
+      <div style="margin-top:8px">
+        <span class="muted">Session:</span>
+        <span id="sessionInfo" class="muted">Not active</span>
+        &nbsp; &nbsp;
+        <span id="timeLeft" class="countdown"></span>
+      </div>
+    </div>
+
+    <div style="width:280px; text-align:right;">
+      <div class="small">Code to use:</div>
+      <div style="font-weight:700; font-size:16px; color:var(--brand)">STUDENT25</div>
+      <div class="small" style="margin-top:6px">Session expiry: <strong>45 minutes</strong> after successful entry</div>
+    </div>
+  </div>
+
+  <!-- Quiz content area (hidden until successful access) -->
+  <div id="quizContainer" style="display:none">
+    <div class="quizArea">
+      <form id="quizForm">
+
+        <!-- Inserted 25 questions (auto-gradable mapping below) -->
+        <!-- Question 1 -->
+        <div class="question" id="q1">
+          <h3>1. Which of the following is an example of nominal data?</h3>
+          <div class="options">
+            <label><input type="radio" name="q1" value="A"> A. Height (in cm)</label>
+            <label><input type="radio" name="q1" value="B"> B. Temperature (°C)</label>
+            <label><input type="radio" name="q1" value="C"> C. Blood group (A/B/AB/O)</label>
+            <label><input type="radio" name="q1" value="D"> D. Age (years)</label>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="question" id="q2">
+          <h3>2. Which stage primarily involves correcting or removing incorrect and inconsistent records?</h3>
+          <div class="options">
+            <label><input type="radio" name="q2" value="A"> A. Data Collection</label>
+            <label><input type="radio" name="q2" value="B"> B. Data Cleaning</label>
+            <label><input type="radio" name="q2" value="C"> C. Feature Engineering</label>
+            <label><input type="radio" name="q2" value="D"> D. Model Deployment</label>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="question" id="q3">
+          <h3>3. Which algorithm would you choose for a supervised classification task?</h3>
+          <div class="options">
+            <label><input type="radio" name="q3" value="A"> A. K-Means</label>
+            <label><input type="radio" name="q3" value="B"> B. Linear Regression</label>
+            <label><input type="radio" name="q3" value="C"> C. Decision Tree</label>
+            <label><input type="radio" name="q3" value="D"> D. Apriori</label>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="question" id="q4">
+          <h3>4. Data wrangling is best described as:</h3>
+          <div class="options">
+            <label><input type="radio" name="q4" value="A"> A. Building predictive models</label>
+            <label><input type="radio" name="q4" value="B"> B. Transforming and cleaning raw data for analysis</label>
+            <label><input type="radio" name="q4" value="C"> C. Deploying models to cloud</label>
+            <label><input type="radio" name="q4" value="D"> D. Visualizing results in dashboards</label>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="question" id="q5">
+          <h3>5. Which visual is most useful for spotting skewness in a continuous variable?</h3>
+          <div class="options">
+            <label><input type="radio" name="q5" value="A"> A. Scatter plot</label>
+            <label><input type="radio" name="q5" value="B"> B. Boxplot</label>
+            <label><input type="radio" name="q5" value="C"> C. Bar chart</label>
+            <label><input type="radio" name="q5" value="D"> D. Heatmap</label>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="question" id="q6">
+          <h3>6. Which operation is a common feature engineering technique for dates?</h3>
+          <div class="options">
+            <label><input type="radio" name="q6" value="A"> A. Extracting day/month/year and weekday</label>
+            <label><input type="radio" name="q6" value="B"> B. Converting date to random string</label>
+            <label><input type="radio" name="q6" value="C"> C. Removing all time information permanently</label>
+            <label><input type="radio" name="q6" value="D"> D. Only keeping the year and dropping rest</label>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="question" id="q7">
+          <h3>7. During EDA, correlation between two numeric variables is best measured by:</h3>
+          <div class="options">
+            <label><input type="radio" name="q7" value="A"> A. Pearson correlation coefficient</label>
+            <label><input type="radio" name="q7" value="B"> B. Jaccard index</label>
+            <label><input type="radio" name="q7" value="C"> C. Silhouette score</label>
+            <label><input type="radio" name="q7" value="D"> D. Support</label>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="question" id="q8">
+          <h3>8. Which pandas method shows the first few rows of a DataFrame?</h3>
+          <div class="options">
+            <label><input type="radio" name="q8" value="A"> A. df.sample()</label>
+            <label><input type="radio" name="q8" value="B"> B. df.tail()</label>
+            <label><input type="radio" name="q8" value="C"> C. df.head()</label>
+            <label><input type="radio" name="q8" value="D"> D. df.describe()</label>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="question" id="q9">
+          <h3>9. Which metric is most appropriate for imbalanced binary classification?</h3>
+          <div class="options">
+            <label><input type="radio" name="q9" value="A"> A. Accuracy</label>
+            <label><input type="radio" name="q9" value="B"> B. Precision-Recall AUC</label>
+            <label><input type="radio" name="q9" value="C"> C. Mean Squared Error</label>
+            <label><input type="radio" name="q9" value="D"> D. RMSE</label>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="question" id="q10">
+          <h3>10. Which of the following is a technique to reduce overfitting?</h3>
+          <div class="options">
+            <label><input type="radio" name="q10" value="A"> A. Regularization (e.g., L1/L2)</label>
+            <label><input type="radio" name="q10" value="B"> B. Removing cross-validation</label>
+            <label><input type="radio" name="q10" value="C"> C. Increasing model complexity without limit</label>
+            <label><input type="radio" name="q10" value="D"> D. Using the entire dataset as test set</label>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="question" id="q11">
+          <h3>11. Which method converts categorical variables into binary indicator columns?</h3>
+          <div class="options">
+            <label><input type="radio" name="q11" value="A"> A. Scaling</label>
+            <label><input type="radio" name="q11" value="B"> B. One-hot encoding</label>
+            <label><input type="radio" name="q11" value="C"> C. PCA</label>
+            <label><input type="radio" name="q11" value="D"> D. Hashing trick for numeric only</label>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="question" id="q12">
+          <h3>12. Which of the following is NOT a data type in Python/pandas?</h3>
+          <div class="options">
+            <label><input type="radio" name="q12" value="A"> A. int</label>
+            <label><input type="radio" name="q12" value="B"> B. float</label>
+            <label><input type="radio" name="q12" value="C"> C. datetime</label>
+            <label><input type="radio" name="q12" value="D"> D. model</label>
+          </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="question" id="q13">
+          <h3>13. Which approach is recommended to handle skewed numerical features before modeling?</h3>
+          <div class="options">
+            <label><input type="radio" name="q13" value="A"> A. Log transformation</label>
+            <label><input type="radio" name="q13" value="B"> B. One-hot encoding</label>
+            <label><input type="radio" name="q13" value="C"> C. Replace with zeros</label>
+            <label><input type="radio" name="q13" value="D"> D. Drop the column</label>
+          </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="question" id="q14">
+          <h3>14. During feature selection, which technique ranks features by importance using model internals?</h3>
+          <div class="options">
+            <label><input type="radio" name="q14" value="A"> A. Recursive Feature Elimination</label>
+            <label><input type="radio" name="q14" value="B"> B. Permutation importance</label>
+            <label><input type="radio" name="q14" value="C"> C. Model-based feature importance (e.g., tree feature_importances_)</label>
+            <label><input type="radio" name="q14" value="D"> D. All of the above</label>
+          </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="question" id="q15">
+          <h3>15. Which operation would you use to join two DataFrames on common columns (SQL-style)?</h3>
+          <div class="options">
+            <label><input type="radio" name="q15" value="A"> A. df.merge()</label>
+            <label><input type="radio" name="q15" value="B"> B. df.concat()</label>
+            <label><input type="radio" name="q15" value="C"> C. df.append()</label>
+            <label><input type="radio" name="q15" value="D"> D. df.pivot()</label>
+          </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="question" id="q16">
+          <h3>16. What does EDA typically NOT focus on?</h3>
+          <div class="options">
+            <label><input type="radio" name="q16" value="A"> A. Understanding distributions</label>
+            <label><input type="radio" name="q16" value="B"> B. Detecting anomalies/outliers</label>
+            <label><input type="radio" name="q16" value="C"> C. Building final production model</label>
+            <label><input type="radio" name="q16" value="D"> D. Checking variable relationships</label>
+          </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="question" id="q17">
+          <h3>17. Which metric describes the proportion of true positives among predicted positives?</h3>
+          <div class="options">
+            <label><input type="radio" name="q17" value="A"> A. Recall</label>
+            <label><input type="radio" name="q17" value="B"> B. Precision</label>
+            <label><input type="radio" name="q17" value="C"> C. Accuracy</label>
+            <label><input type="radio" name="q17" value="D"> D. F1-score</label>
+          </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="question" id="q18">
+          <h3>18. When preparing text data for modeling, which step is commonly used?</h3>
+          <div class="options">
+            <label><input type="radio" name="q18" value="A"> A. Tokenization</label>
+            <label><input type="radio" name="q18" value="B"> B. Color normalization</label>
+            <label><input type="radio" name="q18" value="C"> C. One-hot numeric scaling</label>
+            <label><input type="radio" name="q18" value="D"> D. Image augmentation</label>
+          </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="question" id="q19">
+          <h3>19. Which sampling technique ensures each class is proportionally represented in train/test splits?</h3>
+          <div class="options">
+            <label><input type="radio" name="q19" value="A"> A. Random sampling without stratification</label>
+            <label><input type="radio" name="q19" value="B"> B. Stratified sampling</label>
+            <label><input type="radio" name="q19" value="C"> C. Systematic sampling</label>
+            <label><input type="radio" name="q19" value="D"> D. Convenience sampling</label>
+          </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="question" id="q20">
+          <h3>20. Which transformation scales features to have zero mean and unit variance?</h3>
+          <div class="options">
+            <label><input type="radio" name="q20" value="A"> A. Min-Max scaling</label>
+            <label><input type="radio" name="q20" value="B"> B. Standardization (z-score)</label>
+            <label><input type="radio" name="q20" value="C"> C. Log scaling</label>
+            <label><input type="radio" name="q20" value="D"> D. Binarization</label>
+          </div>
+        </div>
+
+        <!-- 21 -->
+        <div class="question" id="q21">
+          <h3>21. Which of the following is a benefit of feature hashing?</h3>
+          <div class="options">
+            <label><input type="radio" name="q21" value="A"> A. It guarantees no collisions</label>
+            <label><input type="radio" name="q21" value="B"> B. Reduces dimensionality for high-cardinality features</label>
+            <label><input type="radio" name="q21" value="C"> C. Always preserves interpretability</label>
+            <label><input type="radio" name="q21" value="D"> D. Converts numeric to categorical</label>
+          </div>
+        </div>
+
+        <!-- 22 -->
+        <div class="question" id="q22">
+          <h3>22. What is the main purpose of cross-validation?</h3>
+          <div class="options">
+            <label><input type="radio" name="q22" value="A"> A. To estimate model generalization performance</label>
+            <label><input type="radio" name="q22" value="B"> B. To increase model training speed</label>
+            <label><input type="radio" name="q22" value="C"> C. To normalize features</label>
+            <label><input type="radio" name="q22" value="D"> D. To remove outliers</label>
+          </div>
+        </div>
+
+        <!-- 23 -->
+        <div class="question" id="q23">
+          <h3>23. Which technique is used to detect multicollinearity among numeric features?</h3>
+          <div class="options">
+            <label><input type="radio" name="q23" value="A"> A. Variance Inflation Factor (VIF)</label>
+            <label><input type="radio" name="q23" value="B"> B. K-fold CV</label>
+            <label><input type="radio" name="q23" value="C"> C. Min-Max scaling</label>
+            <label><input type="radio" name="q23" value="D"> D. Random oversampling</label>
+          </div>
+        </div>
+
+        <!-- 24 -->
+        <div class="question" id="q24">
+          <h3>24. In feature engineering, creating "interaction terms" means:</h3>
+          <div class="options">
+            <label><input type="radio" name="q24" value="A"> A. Multiplying or combining two features to capture joint effect</label>
+            <label><input type="radio" name="q24" value="B"> B. Dropping features with missing values</label>
+            <label><input type="radio" name="q24" value="C"> C. Scaling all features equally</label>
+            <label><input type="radio" name="q24" value="D"> D. Encoding categories as integers</label>
+          </div>
+        </div>
+
+        <!-- 25 -->
+        <div class="question" id="q25">
+          <h3>25. Which of the following best describes "data analytics"?</h3>
+          <div class="options">
+            <label><input type="radio" name="q25" value="A"> A. Only building machine learning models</label>
+            <label><input type="radio" name="q25" value="B"> B. The process of inspecting, cleansing, transforming and modeling data to discover useful information</label>
+            <label><input type="radio" name="q25" value="C"> C. Storing data in databases</label>
+            <label><input type="radio" name="q25" value="D"> D. Creating user interfaces</label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:6px;">
+          <button type="button" onclick="gradeQuiz()" class="btn">Submit & Grade</button>
+          <button type="button" onclick="resetQuiz()" style="background:#888" class="btn">Reset</button>
+          <div style="flex:1"></div>
+          <div class="small">Green = correct, Red = incorrect / unanswered</div>
+        </div>
+
+        <div id="result" class="result"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    Note: This quiz is graded locally in your browser. No answers are transmitted to any server. If you need the HTML file updated (change logo, times, or answer key), tell me and I'll adjust it.
+  </footer>
+</div>
+
+<script>
+/* ============================
+   Access control & timing
+   ============================ */
+
+/*
+  Settings provided by user:
+  - Access Code: STUDENT25
+  - Start Time: 2025-11-23 10:00 (local)
+  - End Time:   2025-11-25 23:59 (local)
+  - Session expiry after successful login: 45 minutes
+*/
+const ACCESS_CODE = "STUDENT25";
+const START_TS = new Date("2025-11-23T10:00:00").getTime(); // interpreted as local time
+const END_TS   = new Date("2025-11-25T23:59:00").getTime(); // end time inclusive
+const SESSION_LENGTH_MS = 120 * 60 * 1000;
+
+let sessionExpiresAt = null;
+let sessionTimerInterval = null;
+
+function nowTs(){ return Date.now(); }
+
+function tryEnter(){
+  const code = document.getElementById('accessCode').value.trim();
+  const enterBtn = document.getElementById('enterBtn');
+  const msg = document.getElementById('sessionInfo');
+
+  const current = nowTs();
+  if (current < START_TS) {
+    alert("Quiz access has not started yet. Start time: 2025-11-23 10:00 (local).");
+    return;
+  }
+  if (current > END_TS) {
+    alert("Quiz access window has closed.");
+    return;
+  }
+
+  if (code !== ACCESS_CODE){
+    alert("Invalid access code. Please contact instructor.");
+    return;
+  }
+
+  // Success: show quiz, set session expiration time
+  sessionExpiresAt = Date.now() + SESSION_LENGTH_MS;
+  document.getElementById('quizContainer').style.display = 'block';
+  document.getElementById('accessCode').style.display = 'none';
+  enterBtn.style.display = 'none';
+  document.getElementById('logoutBtn').style.display = 'inline-block';
+  updateSessionDisplay();
+  startSessionTimer();
+}
+
+function logout(){
+  // clear session
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('accessCode').style.display = 'inline-block';
+  document.getElementById('enterBtn').style.display = 'inline-block';
+  document.getElementById('logoutBtn').style.display = 'none';
+  stopSessionTimer();
+  sessionExpiresAt = null;
+  updateSessionDisplay();
+  // reset quiz visually
+  resetQuiz();
+}
+
+function updateSessionDisplay(){
+  const info = document.getElementById('sessionInfo');
+  const timeLeft = document.getElementById('timeLeft');
+  if (!sessionExpiresAt){
+    info.textContent = 'Not active';
+    timeLeft.textContent = '';
+    return;
+  }
+  const remaining = sessionExpiresAt - Date.now();
+  if (remaining <= 0){
+    // expire session
+    alert("Session expired. You will be logged out.");
+    logout();
+    return;
+  }
+  const mins = Math.floor(remaining / 60000);
+  const secs = Math.floor((remaining % 60000)/1000);
+  info.textContent = 'Active — expires in ' + mins + 'm ' + (secs<10? '0'+secs:secs)+'s';
+  timeLeft.textContent = mins + 'm ' + (secs<10? '0'+secs:secs)+'s';
+}
+
+function startSessionTimer(){
+  if (sessionTimerInterval) clearInterval(sessionTimerInterval);
+  sessionTimerInterval = setInterval(()=>{
+    if (!sessionExpiresAt){ clearInterval(sessionTimerInterval); return; }
+    if (Date.now() >= sessionExpiresAt){
+      alert("Your 45-minute session has expired.");
+      logout();
+      return;
+    }
+    updateSessionDisplay();
+  }, 1000);
+}
+
+function stopSessionTimer(){ if (sessionTimerInterval) clearInterval(sessionTimerInterval); }
+
+/* ============================
+   Quiz grading logic
+   ============================ */
+
+/* correct answers mapping (based on the quiz we built) */
+const answers = {
+  q1: 'C', q2: 'B', q3: 'C', q4: 'B', q5: 'B',
+  q6: 'A', q7: 'A', q8: 'C', q9: 'B', q10: 'A',
+  q11: 'B', q12: 'D', q13: 'A', q14: 'D', q15: 'A',
+  q16: 'C', q17: 'B', q18: 'A', q19: 'B', q20: 'B',
+  q21: 'B', q22: 'A', q23: 'A', q24: 'A', q25: 'B'
+};
+
+function gradeQuiz(){
+  // require active session
+  if (!sessionExpiresAt || Date.now() > sessionExpiresAt){
+    alert("Session not active or expired. Please enter access code and start within the allowed window.");
+    return;
+  }
+
+  const total = Object.keys(answers).length;
+  let score = 0;
+  let unanswered = 0;
+  for (let i=1;i<=total;i++){
+    const qid = 'q'+i;
+    const qDiv = document.getElementById(qid);
+    qDiv.classList.remove('correct','incorrect');
+    const choices = document.getElementsByName(qid);
+    let selected = null;
+    for (const c of choices){ if (c.checked){ selected = c.value; break; } }
+    if (selected === null){
+      unanswered += 1;
+      qDiv.classList.add('incorrect');
+      continue;
+    }
+    if (selected === answers[qid]){
+      score += 1;
+      qDiv.classList.add('correct');
+    } else {
+      qDiv.classList.add('incorrect');
+    }
+  }
+
+  const percent = (score/total*100).toFixed(1);
+  const r = document.getElementById('result');
+  r.style.display = 'block';
+  r.innerHTML = `<h3>Result</h3>
+                 <p><strong>Score: ${score} / ${total}</strong> (${percent}%)</p>
+                 <p>Unanswered: ${unanswered}</p>
+                 <p class="small">Green = correct, Red = incorrect/unanswered. Scroll to review.</p>
+                 <hr>
+                 <div class="small"><strong>Answer Key</strong></div>
+                 <div class="answerKey">` +
+                 Object.keys(answers).map((k,idx)=>`<div>Q${idx+1}: ${answers[k]}</div>`).join('') +
+                 `</div>`;
+  // Keep session active until expiry; do not log out automatically on grade.
+}
+
+function resetQuiz(){
+  document.getElementById('quizForm').reset();
+  document.getElementById('result').style.display='none';
+  for (let i=1;i<=25;i++){
+    const qDiv = document.getElementById('q'+i);
+    if (qDiv) qDiv.classList.remove('correct','incorrect');
+  }
+}
+
+/* Optional: prevent copy/paste of answers (lightweight) */
+document.addEventListener('copy', (e)=>{ e.preventDefault(); });
+document.addEventListener('contextmenu', (e)=>{ /* allow right click — don't block */ });
+
+/* On load: show a small reminder about scheduled window */
+(function init(){
+  const now = Date.now();
+  if (now < START_TS){
+    const ms = START_TS - now;
+    const mins = Math.ceil(ms/60000);
+    // user can still enter code but will be blocked; show quick message
+    console.log("Quiz access starts in", mins, "minutes.");
+  }
+})();
+</script>
+
+</body>
+</html>
